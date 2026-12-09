@@ -69,6 +69,20 @@ fi
 
 ZSH_THEME_RVM_PROMPT_OPTIONS="i v g"
 
-PROMPT="╭─${conda_prompt}${user_host}${current_dir}${rvm_ruby}${vcs_branch}${venv_prompt}${kube_prompt}
+# devenv: show the marker inside the prompt box (works for `devenv shell` and direnv)
+function tn_devenv_prompt() {
+  [[ -n "$DEVENV_ROOT" ]] && echo "${tn_blue}(devenv)%{$reset_color%} "
+}
+local devenv_prompt='$(tn_devenv_prompt)'
+
+# `devenv shell` prepends "(devenv) " to PROMPT after .zshrc runs, which breaks
+# the ╭─ line. Strip it before each prompt; tn_devenv_prompt shows it instead.
+function tn_strip_devenv_prefix() {
+  PROMPT="${PROMPT#"(devenv) "}"
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd tn_strip_devenv_prefix
+
+PROMPT="╭─${devenv_prompt}${conda_prompt}${user_host}${current_dir}${rvm_ruby}${vcs_branch}${venv_prompt}${kube_prompt}
 ╰─%B${user_symbol}%b "
 RPROMPT="%B${return_code}%b"
