@@ -172,3 +172,8 @@ export PATH="$PATH:/Users/krystof/.lmstudio/bin"
 # Added by Antigravity export PATH="/Users/krystof/.antigravity/antigravity/bin:$PATH" export 
 PATH="/nix/var/nix/profiles/default/bin:$PATH" 
 export PATH="$HOME/.nix-profile/bin:$PATH"
+
+# devenv: auto-enter `devenv shell` when you cd into an allowed project (`devenv allow` once per project)
+if command -v devenv >/dev/null 2>&1; then
+  eval "$(devenv hook zsh)"
+fi
